@@ -1,0 +1,6 @@
+#archivos de node_modules
+node_modules/
+#cache de npm
+/.wwebjs_auth
+/.wwebjs_session
+/.wwebjs_cache
