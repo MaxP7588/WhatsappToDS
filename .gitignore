@@ -3,3 +3,4 @@ node_modules/
 #cache de npm
 /.wwebjs_auth
 /.wwebjs_cache
+.env

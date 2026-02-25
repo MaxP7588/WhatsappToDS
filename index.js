@@ -1,12 +1,18 @@
+require('dotenv').config();
+
 const { Client: DiscordClient, GatewayIntentBits, AttachmentBuilder } = require('discord.js');
 const { Client: WAClient, LocalAuth, MessageMedia } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
 // ================= CONFIGURACIÓN =================
-const DISCORD_TOKEN = '***REDACTED***'; 
-const DISCORD_CHANNEL_ID = '1476006905187930295'; 
+const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
+const DISCORD_CHANNEL_ID = process.env.DISCORD_CHANNEL_ID;
 // Aún no tenemos el de WhatsApp, déjalo así por ahora:
-const WHATSAPP_GROUP_ID = '120363407211287250@g.us'; 
+const WHATSAPP_GROUP_ID = process.env.WHATSAPP_GROUP_ID;
+
+if (!DISCORD_TOKEN || !DISCORD_CHANNEL_ID || !WHATSAPP_GROUP_ID) {
+    throw new Error('Faltan variables de entorno: DISCORD_TOKEN, DISCORD_CHANNEL_ID, WHATSAPP_GROUP_ID');
+}
 // =================================================
 
 // 1. Inicializar Discord
